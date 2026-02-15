@@ -1,0 +1,21 @@
+.header{width:100%;border-bottom:1px solid var(--color-border);background:var(--color-bg-primary)}
+.nav{display:flex;align-items:center;gap:1rem;padding:0.5rem 1rem;max-width:1200px;margin:0 auto;position:relative}
+.brand{font-weight:700;font-size:1rem}
+.links{display:flex;gap:0.5rem;margin-left:auto}
+.link{color:var(--color-text-primary);text-decoration:none;padding:0.5rem 0.75rem;border-radius:6px;transition:background-color 160ms;color:var(--color-text-primary)}
+.link:hover{background:var(--color-bg-tertiary)}
+.active{background:var(--color-primary);color:#fff}
+.hamburger{display:none;border:0;background:transparent;margin-left:auto;padding:0.25rem;cursor:pointer}
+.hamburgerBox{width:22px;height:2px;background:var(--color-text-primary);display:block;position:relative}
+.hamburgerBox::before,.hamburgerBox::after{content:"";position:absolute;left:0;width:22px;height:2px;background:var(--color-text-primary)}
+.hamburgerBox::before{top:-6px}
+.hamburgerBox::after{top:6px}
+.themeToggle{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;background:transparent;color:var(--color-text-primary);cursor:pointer;border-radius:6px;transition:background 160ms ease;margin-left:0.5rem}
+.themeToggle:hover{background:var(--color-bg-tertiary)}
+
+@media (max-width: 768px){
+  .links{display:none;position:absolute;top:var(--navbar-height);right:50px;background:var(--color-bg-primary);flex-direction:column;padding:0.75rem;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+  .links.open{display:flex}
+  .hamburger{display:block}
+  .brand{z-index:1100}
+}

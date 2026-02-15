@@ -1,0 +1,45 @@
+:root{--card-bg:var(--color-bg-secondary)}
+.hero{min-height:calc(100vh - var(--navbar-height));display:flex;align-items:center;position:relative;overflow:hidden;padding:2rem 0}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);opacity:0.18;transform:translate3d(0,0,0)}
+.hero::before{width:420px;height:420px;right:-100px;top:-80px;background:linear-gradient(135deg,var(--color-primary),#7c3aed)}
+.hero::after{width:320px;height:320px;left:-120px;bottom:-80px;background:linear-gradient(135deg,#06b6d4,#60a5fa)}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.left{padding:1rem;opacity:0;transform:translateY(12px)}
+.overline{color:var(--color-primary);font-weight:700;margin-bottom:0.5rem;letter-spacing:0.08em}
+.title{font-size:clamp(2rem,6vw,3.25rem);margin:0 0 0.5rem;background:linear-gradient(135deg,var(--color-primary),var(--color-secondary));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.subtitle{color:var(--color-text-secondary);font-size:1.125rem;margin-bottom:1rem;opacity:0.95}
+.description{color:var(--color-text-tertiary);max-width:56ch;margin-bottom:1.25rem}
+.ctas{display:flex;gap:1rem;margin-bottom:1rem}
+.primary{display:inline-block;padding:0.9rem 1.3rem;background:linear-gradient(90deg,var(--color-primary),var(--color-secondary));color:#fff;border-radius:10px;text-decoration:none;font-weight:700;box-shadow:0 8px 24px rgba(37,99,235,0.12);transition:transform 180ms ease, box-shadow 180ms ease}
+.primary:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(37,99,235,0.16)}
+.ghost{display:inline-block;padding:0.7rem 1.1rem;border-radius:8px;text-decoration:none;border:1px solid var(--color-border);color:var(--color-text-primary);background:transparent;transition:background 160ms ease}
+.ghost:hover{background:var(--color-bg-tertiary)}
+.socials{display:flex;gap:0.75rem;margin-top:1rem}
+.socials a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:var(--color-bg-tertiary);color:var(--color-text-primary);text-decoration:none;transition:transform 160ms ease,box-shadow 160ms ease}
+.socials a:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,0.08)}
+.right{display:flex;flex-direction:column;gap:1.5rem;opacity:0;transform:translateY(8px)}
+.stats{display:grid;gap:1rem}
+.statCard{background:var(--card-bg);border:1px solid var(--color-border);border-radius:12px;padding:1.5rem;text-align:center;transition:transform 260ms ease}
+.statCard:hover{transform:translateY(-4px)}
+.statIcon{font-size:1.5rem;color:var(--color-primary);margin-bottom:0.5rem}
+.statCard h3{font-size:1.75rem;margin:0;color:var(--color-text-primary)}
+.statCard p{color:var(--color-text-secondary);margin:0.25rem 0 0;font-size:0.9rem}
+.highlights{background:var(--card-bg);border:1px solid var(--color-border);border-radius:12px;padding:1.5rem}
+.highlights h4{font-size:1rem;margin:0 0 1rem;color:var(--color-text-primary)}
+.highlights ul{list-style:none;padding:0;margin:0}
+.highlights li{color:var(--color-text-secondary);margin-bottom:0.75rem;padding-left:1.5rem;position:relative}
+.highlights li::before{content:"→";position:absolute;left:0;color:var(--color-primary);font-weight:bold}
+
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+/* Mounted entrance animations */
+.mounted .left{opacity:1;transform:none;transition:opacity 480ms cubic-bezier(.2,.8,.2,1),transform 480ms cubic-bezier(.2,.8,.2,1)}
+.mounted .right{opacity:1;transform:none;transition:opacity 560ms cubic-bezier(.2,.8,.2,1),transform 560ms cubic-bezier(.2,.8,.2,1)}
+.mounted .title{transform:translateY(0);transition:transform 520ms cubic-bezier(.2,.8,.2,1)}
+.mounted .description{opacity:1;transform:none;transition:opacity 560ms ease}
+
+@media (max-width: 900px){
+  .container{grid-template-columns:1fr;gap:1.25rem;padding:1.25rem}
+  .right{order:-1}
+  .hero::before,.hero::after{display:none}
+}
